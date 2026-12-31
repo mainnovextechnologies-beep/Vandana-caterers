@@ -4,8 +4,7 @@ import {ConciergeBell,Phone,Menu,X} from 'lucide-react'
 import {FaWhatsapp} from 'react-icons/fa'
 import {FcGoogle} from 'react-icons/fc'
 import {siteConfig as c} from './config/siteConfig'
-import {guides} from './data/guides'
-import Gallery from './components/Gallery'
+import Gallery,{photo} from './components/Gallery'
 import EnquiryForm,{events} from './components/EnquiryForm'
 import Footer from './components/Footer'
 import reviews from './data/reviews'
@@ -34,17 +33,12 @@ export default function App(){
  <header><a className="brand" href="#home" onClick={()=>toggle(false)}><ConciergeBell/><span>Vandana<small>CATERING</small></span></a>
  <nav className={open?'open':''} onClick={()=>toggle(false)}>{Object.entries({home:'Home',about:'About us',services:'Services',dishes:'Menu',gallery:'Gallery',reviews:'Reviews',contact:'Contact'}).map(([k,v])=><a key={k} href={'#'+k}>{v}</a>)}</nav>
  <a className="btn" href="#contact" onClick={()=>toggle(false)}>Enquire now</a><button id="menu" aria-label="Toggle menu" aria-expanded={open} onClick={()=>toggle(!open)}>{open?<X/>:<Menu/>}</button></header>
- <main><section className="hero"><motion.div initial={false} animate={{opacity:1}}><div className="tag">Nellore, Andhra Pradesh</div><h1>Vandana<br/><em>Catering</em><span className="sr-only"> in Nellore</span></h1><div lang="te">వందన కాటరింగ్</div><p>Making every celebration delicious. Traditional flavours and elegant buffets for your special occasions in Nellore.</p>
+ <main><section className="hero"><motion.div initial={false} animate={{opacity:1}}><div className="tag">Nellore, Andhra Pradesh</div><h1>Vandana<br/><em>Catering</em></h1><div lang="te">వందన కాటరింగ్</div><p>Making every celebration delicious. Traditional flavours and elegant buffets for your special occasions in Nellore.</p>
  <div className="actions flex-wrap"><a className="btn" href="#contact">Enquire now</a><a className="outline" href="#gallery">Explore gallery</a><a href="#dishes">View menu</a></div>
  <a href="#reviews" className="rating"><b>{c.rating}</b><span>★★★★★</span>{c.reviewCount} Google reviews</a></motion.div></section>
- <section id="about"><div><div className="tag">About us</div><h2>Serving happiness, <em>one celebration at a time</em></h2>From a family lunch to a wedding reception, Vandana Catering brings vegetarian and non-vegetarian dishes to gatherings across Nellore. Plan your menu around the people at your table, from the first welcome drink to the last sweet.</div><img className="about-photo" src="/images/wedding.webp" loading="lazy" alt="Illustration of a wedding buffet in a garden"/></section>
- <section id="services"><div className="tag">Our services</div><h2>Event catering in <em>Nellore</em></h2>
- <div className="grid">{guides.map(g=><article key={g.slug}>
- <img loading="lazy" decoding="async" src={'/images/'+g.image+'.webp'} srcSet={'/images/'+g.image+'-640.webp 640w, /images/'+g.image+'.webp 1440w'} sizes="(max-width:600px) 90vw, (max-width:1000px) 45vw, 30vw" alt={g.alt}/>
- <h3>{g.name}</h3><p>{g.summary}</p>
- <a href={'/'+g.slug+'/'}>Read the planning guide</a>
- <div className="choices">{g.options.map(i=><a key={i} href="#contact" onClick={()=>setEvent(events[i])}>{events[i]}</a>)}</div></article>)}</div>
- <p className="caption">Service images are illustrative. <a href="#gallery">See photographs from real events</a>.</p></section>
+ <section id="about"><div><div className="tag">About us</div><h2>Serving happiness, <em>one celebration at a time</em></h2>From a family lunch to a wedding reception, Vandana Catering brings vegetarian and non-vegetarian dishes to gatherings across Nellore. Plan your menu around the people at your table, from the first welcome drink to the last sweet.</div><div className="pair"><img src={photo(1)} alt="Wedding buffet"/><img src={photo(9)} alt="Guests choosing dishes"/></div></section>
+ <section id="services"><div className="tag">Our services</div><h2>Catering for every <em>occasion</em></h2>
+ <div className="grid">{events.slice(0,12).map((name,i)=><article key={name}><img loading="lazy" src={photo([14,7,10,3,11,12,2,4,5,6,8,0][i])} alt=""/><h3>{name}</h3><p>{['Plan a wedding feast for both families.','Choose a welcome spread for your guests.','Pair party favourites with colourful sweets.','Discuss an evening buffet for your reception.','Request a traditional meal at your new home.','Plan lunch around your team’s schedule.','Share your family’s food traditions.','Discuss serving arrangements for a garden venue.','Ask about dishes prepared at the counter.','Add a seasonal fruit display.','Welcome guests with chilled refreshments.','Choose a counter layout for your venue.'][i]}</p><a href="#contact" onClick={()=>setEvent(name)}>Enquire now</a></article>)}</div></section>
  <MenuList/><Gallery/>
  <section id="reviews"><div className="tag"><FcGoogle/> {c.rating}/5 · {c.reviewCount} Google reviews</div><h2>What our <em>guests say</em></h2><div className="grid">{reviews.map(([quote,name],i)=><article key={name}><strong>★★★★★</strong><p>{quote}</p><b>{name}</b>{i===0&&' · Local Guide'}</article>)}</div><a className="outline" target="_blank" rel="noreferrer" href={c.googleReviewsUrl||c.googleMapsUrl}>See more Google reviews</a></section>
  <section id="faq"><h2>Frequently asked <em>questions</em></h2>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>

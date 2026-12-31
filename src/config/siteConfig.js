@@ -1,6 +1,6 @@
 export const siteConfig={
  demoMode:true,
- websiteUrl:'', googleVerification:'',
+ websiteUrl:'',
  businessName:'Vandana Catering',
  phone:'+919849368678', whatsapp:'919849368678',
  rating:4.8, reviewCount:183,

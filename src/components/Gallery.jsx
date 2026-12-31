@@ -7,7 +7,7 @@ export default function Gallery(){
  const dialog=useRef(),x=useRef(),list=groups[group],move=n=>index((i+n+list.length)%list.length)
  return <section id="gallery"><div className="tag">Event gallery</div><h2>At our <em>celebrations</em></h2>
  <div className="tabs">{Object.keys(groups).map(g=><button key={g} aria-pressed={group===g} onClick={()=>{set(g);index(0);toggle(false)}}>{g}</button>)}</div>
- <div id="photos" className="all">{list.map((id,j)=><button hidden={!all&&j>=6} key={id} onClick={()=>{index(j);dialog.current.showModal()}}><img loading="lazy" src={photo(id)} decoding="async" alt={photos[id]+' – Vandana Catering Nellore'}/></button>)}</div>
+ <div id="photos" className="all">{list.slice(0,all?15:6).map((id,j)=><button key={id} onClick={()=>{index(j);dialog.current.showModal()}}><img loading="lazy" src={photo(id)} alt={photos[id]+' – Vandana Catering Nellore'}/></button>)}</div>
  {list.length>6&&<button className="outline" onClick={()=>toggle(!all)}>{all?'Show less':'View all 15 photos'}</button>}
  <dialog id="viewer" ref={dialog} aria-label="Event photographs" onKeyDown={e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}} onTouchStart={e=>x.current=e.touches[0].clientX} onTouchEnd={e=>{const d=x.current-e.changedTouches[0].clientX;if(Math.abs(d)>50)move(Math.sign(d))}}>
  <img src={photo(list[i])} alt={photos[list[i]]}/><div><button aria-label="Previous" onClick={()=>move(-1)}>‹</button><button onClick={()=>dialog.current.close()}>Close · {i+1}/{list.length}</button><button aria-label="Next" onClick={()=>move(1)}>›</button></div></dialog></section>
