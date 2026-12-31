@@ -1,10 +1,5 @@
-export default function Footer({contact}){
- return <footer>
- <div className="flex flex-wrap items-center justify-between gap-5">
- <div><h3>Vandana Catering</h3>Wedding & event catering in Nellore</div>
- <div className="flex flex-wrap gap-4"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#contact">Directions</a><button onClick={()=>contact('call')}>Call</button><button onClick={()=>contact('chat')}>WhatsApp</button><a href="#home">Back to top</a></div></div>
- <div className="credit flex flex-wrap items-center justify-between gap-5">
- <span>© {new Date().getFullYear()} Vandana Catering. All rights reserved.</span>
- <div className="flex items-center gap-3"><img src="/ma.png" alt="MA" width="54" height="52"/><div>Designed &amp; developed by<br/><b>MA Innovex Technologies</b></div></div></div>
- </footer>
+import {siteConfig as c} from '../config/siteConfig'
+import {ArrowUpRight} from 'lucide-react'
+export default function Footer(){
+ return <footer className="footer"><div className="container"><div className="footer-grid"><div><a className="footer-brand" href="/"><img src="/images/brand/vandana-logo.webp" alt="Vandana Catering" width="90" height="90"/><span><h3>Vandana Catering</h3><small>Pure vegetarian • Since 2005</small></span></a><p>Traditional Andhra flavours and live food counters for weddings and events in Nellore.</p></div><div><h4>Explore</h4><a href="/#about">About us</a><a href="/#services">Services</a><a href="/menu/">Our menus</a><a href="/#gallery">Event gallery</a><a href="/#faq">FAQ</a></div><div><h4>Contact D. Vinay</h4><a href={'tel:'+c.phone}>+91 98493 68678</a><a href={'tel:'+c.alternatePhone}>+91 92464 37578</a><address>{c.address}</address><a href={c.directionsUrl} target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={15}/></a></div></div><div className="credit"><span>© Vandana Catering. All rights reserved.</span><div><img src="/ma.png" alt="MA Innovex Technologies" width="42" height="42"/><span>Designed &amp; developed by <b>MA Innovex Technologies</b></span></div></div></div></footer>
 }

@@ -5,5 +5,6 @@ import '@fontsource/manrope/latin-500.css'
 import '@fontsource/noto-sans-telugu/telugu-400.css'
 import './style.css'
 const root=document.getElementById('root')
-if(root.hasChildNodes())hydrateRoot(root,<App/>)
-else createRoot(root).render(<App/>)
+const app=<App path={window.location.pathname}/>
+if(root.hasChildNodes())hydrateRoot(root,app)
+else createRoot(root).render(app)
